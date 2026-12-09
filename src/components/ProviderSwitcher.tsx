@@ -3,10 +3,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { setProviderAction, getProviderNameAction } from '@/lib/api';
 
-const PROVIDERS = ['MeowTV', 'MeowVerse', 'MeowToon'];
+const PROVIDERS = ['TMDB', 'MeowTV', 'MeowVerse', 'MeowToon'];
 
 export default function ProviderSwitcher() {
-    const [provider, setProvider] = useState<string>('MeowTV');
+    const [provider, setProvider] = useState<string>('TMDB');
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
