@@ -131,7 +131,7 @@ export default async function WatchPage({
                        we can just import it at top and render it. */
                     <WatchClient
                         initialVideoData={initialData}
-                        providerName={providerName || 'MeowTV'}
+                        providerName={providerName || 'TMDB'}
                         movieId={currentEpisode.sourceMovieId || details.id}
                         episodeId={currentEpisode.id}
                         languageId={languageId}

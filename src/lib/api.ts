@@ -5,18 +5,20 @@ import { cookies } from 'next/headers';
 import { MeowVerseProvider } from './providers/meowverse';
 import { Provider, HomePageRow, ContentItem, MovieDetails, VideoResponse } from './providers/types';
 
+import { TmdbProvider } from './providers/tmdb';
 import { MeowTvProvider } from './providers/meowtv';
 import { MeowToonProvider } from './providers/meowtoon';
 import { fetchDetails as fetchXonDetails, fetchStream as fetchXonStream } from './xon';
 
 // Registry
 const PROVIDERS: Record<string, Provider> = {
+    'TMDB': TmdbProvider,
     'MeowTV': MeowTvProvider,
     'MeowVerse': MeowVerseProvider,
     'MeowToon': MeowToonProvider,
 };
 
-const DEFAULT_PROVIDER = 'MeowTV';
+const DEFAULT_PROVIDER = 'TMDB';
 
 type CachedDetails = { value: MovieDetails; expiresAt: number };
 type CachedStream = { value: VideoResponse; expiresAt: number };
@@ -61,6 +63,9 @@ async function getProviderWithName(): Promise<{ providerName: string; provider: 
 }
 
 function resolveProviderForId(id: string, fallbackName: string): { providerName: string; provider: Provider } {
+    if (id.startsWith('tmdb:')) {
+        return { providerName: 'TMDB', provider: PROVIDERS['TMDB'] };
+    }
     if (id.startsWith('xon:')) {
         return { providerName: 'MeowToon', provider: PROVIDERS['MeowToon'] };
     }
